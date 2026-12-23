@@ -2,7 +2,7 @@
   "id": "azure-apim",
   "version": "1.0.0-beta1",
   "displayName": "Azure API Management",
-  "vendor": "Martín Romera",
+  "vendor": "Mart\u00edn Romera",
   "license": "Proprietary",
   "description": "API Management APIs, products, backends, named values and policies as assets. Collect them with the bundled scripts/apim_export.py, or import `az apim ... list` JSON.",
   "sdkVersion": "1",
