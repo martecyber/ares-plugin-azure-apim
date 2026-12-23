@@ -1,0 +1,106 @@
+{
+ "value": [
+  {
+   "id": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/RG-Apim/providers/Microsoft.ApiManagement/service/contoso-apim",
+   "name": "contoso-apim",
+   "location": "West Europe",
+   "sku": {
+    "name": "Developer"
+   },
+   "properties": {
+    "gatewayUrl": "https://contoso-apim.azure-api.net",
+    "virtualNetworkType": "None",
+    "publicNetworkAccess": "Enabled",
+    "hostnameConfigurations": [
+     {
+      "hostName": "api.contoso.example"
+     }
+    ]
+   }
+  },
+  {
+   "id": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/RG-Apim/providers/Microsoft.ApiManagement/service/contoso-apim/policies/policy",
+   "name": "policy",
+   "properties": {
+    "value": "<policies>\n  <inbound>\n    <set-header name=\"x-key\"><value>{{shared-key}}</value></set-header>\n  </inbound>\n</policies>"
+   }
+  },
+  {
+   "id": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/RG-Apim/providers/Microsoft.ApiManagement/service/contoso-apim/apis/orders",
+   "name": "orders",
+   "properties": {
+    "displayName": "Orders API",
+    "path": "orders",
+    "protocols": [
+     "https",
+     "http"
+    ],
+    "serviceUrl": "https://orders.internal.contoso.example/v1",
+    "subscriptionRequired": false
+   }
+  },
+  {
+   "id": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/RG-Apim/providers/Microsoft.ApiManagement/service/contoso-apim/apis/orders/operations/list",
+   "name": "list",
+   "properties": {
+    "displayName": "List orders",
+    "method": "GET",
+    "urlTemplate": "/"
+   }
+  },
+  {
+   "id": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/RG-Apim/providers/Microsoft.ApiManagement/service/contoso-apim/apis/orders/operations/delete",
+   "name": "delete",
+   "properties": {
+    "displayName": "Delete order",
+    "method": "DELETE",
+    "urlTemplate": "/{id}"
+   }
+  },
+  {
+   "id": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/RG-Apim/providers/Microsoft.ApiManagement/service/contoso-apim/apis/orders/policies/policy",
+   "name": "policy",
+   "properties": {
+    "value": "<policies><inbound><set-backend-service backend-id=\"orders-be\" /></inbound></policies>"
+   }
+  },
+  {
+   "id": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/RG-Apim/providers/Microsoft.ApiManagement/service/contoso-apim/products/starter",
+   "name": "starter",
+   "properties": {
+    "displayName": "Starter",
+    "state": "published",
+    "subscriptionRequired": true,
+    "approvalRequired": false
+   }
+  },
+  {
+   "id": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/RG-Apim/providers/Microsoft.ApiManagement/service/contoso-apim/products/starter/apis/orders"
+  },
+  {
+   "id": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/RG-Apim/providers/Microsoft.ApiManagement/service/contoso-apim/backends/orders-be",
+   "name": "orders-be",
+   "properties": {
+    "url": "https://orders-func.azurewebsites.net/api",
+    "protocol": "http",
+    "tls": {
+     "validateCertificateChain": false,
+     "validateCertificateName": false
+    },
+    "resourceId": "https://management.azure.com/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/RG-Apim/providers/Microsoft.Web/sites/orders-func"
+   }
+  },
+  {
+   "id": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/RG-Apim/providers/Microsoft.ApiManagement/service/contoso-apim/namedValues/shared-key",
+   "name": "shared-key",
+   "properties": {
+    "displayName": "shared-key",
+    "secret": false,
+    "value": "hunter2",
+    "tags": [
+     "legacy"
+    ]
+   }
+  }
+ ]
+}
